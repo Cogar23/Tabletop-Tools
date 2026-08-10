@@ -6,9 +6,9 @@
  * @returns {boolean} whether the wizard can cast the spell
  */
 function canCastSpell(isSpellPrepared, hasScroll) {
-  // TODO
+  return isSpellPrepared || hasScroll;
 }
-
+console.log(canCastSpell(true, false));
 /**
  * A creature is hidden from an observer if it is actively hiding
  * or if the observer is not aware of it.
@@ -17,9 +17,9 @@ function canCastSpell(isSpellPrepared, hasScroll) {
  * @returns {boolean} whether the creature is hidden from the observer
  */
 function isHidden(hiding, aware) {
-  // TODO
+  return hiding || !aware;
 }
-
+console.log(isHidden(true, true));
 /**
  * A strike hits if the attack value is greater than or equal
  * to the target's armor class (AC).
@@ -28,9 +28,9 @@ function isHidden(hiding, aware) {
  * @returns {boolean} whether the strike hits
  */
 function doesStrikeHit(attack, ac) {
-  // TODO
+  return attack >= ac;
 }
-
+console.log(doesStrikeHit(15, 12));
 /**
  * A strike is a critical hit if the attack value is at least
  * 10 greater than the target's armor class (AC).
@@ -39,9 +39,9 @@ function doesStrikeHit(attack, ac) {
  * @returns {boolean} whether the strike is a critical hit
  */
 function doesStrikeCrit(attack, ac) {
-  // TODO
+  return attack >= ac + 10;
 }
-
+console.log(doesStrikeCrit(25, 15));
 /**
  * A creature can restore hit points (HP) by healing,
  * but its total HP cannot exceed its maximum HP.
@@ -51,9 +51,12 @@ function doesStrikeCrit(attack, ac) {
  * @returns {number} total hit points after healing
  */
 function heal(maxHp, currentHp, healAmount) {
-  // TODO
+  if (currentHp + healAmount > maxHp) {
+    return maxHp;
+  }
+  return currentHp + healAmount;
 }
-
+console.log(heal(100, 80, 30));
 /**
  * When a character uses a skill they have proficiency in,
  * they get to add a bonus to their attempt.
@@ -71,9 +74,13 @@ function heal(maxHp, currentHp, healAmount) {
  * @returns {number} the character's proficiency bonus
  */
 function getProficiencyBonus(level, rank) {
-  // TODO
+  if (rank === "untrained") return 0;
+  else if (rank === "trained") return level + 2;
+  else if (rank === "expert") return level + 4;
+  else if (rank === "master") return level + 6;
+  else return level + 8;
 }
-
+console.log(getProficiencyBonus(10, "expert"));
 /**
  * A creature can get a bonus to its armor class (AC) by taking cover.
  * If the creature is behind an obstacle, it gets a +2 bonus to its AC,
@@ -85,9 +92,11 @@ function getProficiencyBonus(level, rank) {
  * @returns {number} the cover bonus to AC
  */
 function getCoverBonus(behindObstacle, takingCover) {
-  // TODO
+  if (behindObstacle && takingCover) return 4;
+  else if (behindObstacle) return 2;
+  else return 0;
 }
-
+console.log(getCoverBonus(true, false));
 /**
  * A creature's current hit points (HP) is reduced by taking damage.
  * If the damage taken is greater than or equal to double its maximum
@@ -101,9 +110,11 @@ function getCoverBonus(behindObstacle, takingCover) {
  * @returns {number} the creature's remaining HP after taking damage
  */
 function getRemainingHp(maxHp, currentHp, damage) {
-  // TODO
+  if (damage >= maxHp * 2) return -1;
+  else if (currentHp - damage <= 0) return 0;
+  else return currentHp - damage;
 }
-
+console.log(getRemainingHp(100, 80, 30));
 /**
  * All creatures can see in bright light.
  * Creatures with low-light vision can also see in dim light.
@@ -113,8 +124,15 @@ function getRemainingHp(maxHp, currentHp, damage) {
  * @returns {boolean} whether the creature can see
  */
 function canSee(light, vision) {
-  // TODO
+  if (light === "bright") return true;
+  else if (light === "dim" && (vision === "low-light" || vision === "dark"))
+    return true;
+  else if (light === "dark" && vision === "dark") return true;
+  else {
+    return false;
+  }
 }
+console.log(canSee("bright", "average"));
 
 /**
  * A strike deals damage if it hits, unless the strike is a critical hit,
@@ -127,5 +145,14 @@ function canSee(light, vision) {
  * @returns {number} damage dealt by the strike
  */
 function getStrikeDamage(attack, ac, damage) {
-  // TODO
+  if (doesStrikeCrit(attack, ac)) {
+    return damage * 2;
+  } else if (doesStrikeHit(attack, ac)) {
+    return damage;
+  } else {
+    return 0;
+  }
 }
+console.log(getStrikeDamage(25, 15, 10));
+console.log(getStrikeDamage(18, 15, 10));
+console.log(getStrikeDamage(10, 15, 10));
